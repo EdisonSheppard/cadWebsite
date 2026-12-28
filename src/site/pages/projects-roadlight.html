@@ -1,0 +1,12 @@
+<!-- {"title": "Roadlight navigation", "path": "/projects-roadlight", "description": "A five-inch navigation display with three push dials and local maps."} -->
+<article class="wrap workpage">
+<a class="text-link" href="/portfolio">← All projects</a>
+<p class="eyeline">Embedded software &nbsp; / &nbsp; Prototype</p>
+<h1>Roadlight navigation</h1>
+<div class="twocol"><figure><img src="/assets/work/day.png" alt="Roadlight map with a simulated route to Forest Camp"><figcaption>Roadlight software capture with simulated positions.</figcaption></figure>
+<div><h2>How do you browse a map without a touchscreen?</h2><p>The Raspberry Pi Zero 2 W draws an 800 × 480 map. A separate ESP32-S3 reads the dials so the same controller can operate over a USB cable or Bluetooth LE. The middle dial opens map tools with a press and goes back with a hold.</p><p>The controller exposes nine signals. A diagnostic run showed changes on all nine GPIO inputs. The next check is mechanical. Rotate each dial one click in both directions and confirm that each click produces a single step. Then test press, hold and release.</p></div></div>
+<h2>Inside the build</h2>
+<figure class="drawing"><a href="/assets/work/roadlight.svg"><img src="/assets/work/roadlight.svg" loading="lazy" alt="RL–01 · Navigation system. The GPS receiver, dials and convoy radio use separate USB connections. The dashed path is the wireless controller option."></a><figcaption><strong>RL–01 · Navigation system</strong> The GPS receiver, dials and convoy radio use separate USB connections. The dashed path is the wireless controller option. <a href="/assets/work/roadlight.svg">View full size</a></figcaption></figure>
+<figure class="drawing"><a href="/assets/work/encoders.svg"><img src="/assets/work/encoders.svg" loading="lazy" alt="RL–02 · Rotary wiring. Left A/B/switch use GPIO 4/5/6, middle 7/9/16 and right 10/11/12. Both common contacts on each bare encoder return to ground."></a><figcaption><strong>RL–02 · Rotary wiring</strong> Left A/B/switch use GPIO 4/5/6, middle 7/9/16 and right 10/11/12. Both common contacts on each bare encoder return to ground. <a href="/assets/work/encoders.svg">View full size</a></figcaption></figure>
+<a class="text-link" href="/assets/work/wiring.pdf">Download the three wiring sheets (PDF, A4)</a>
+<p class="workfoot"><a href="/portfolio">More projects</a> <a class="btn" href="/quote?service=electronics">Ask about a similar project</a></p></article>

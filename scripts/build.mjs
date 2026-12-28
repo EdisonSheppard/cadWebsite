@@ -55,11 +55,10 @@ const derived = {
 
 const layout = readFileSync(join(src, "layout.html"), "utf8");
 const nav = [
-  ["/replacement-parts", "Replacement parts"],
-  ["/mounts-enclosures", "Mounts & enclosures"],
-  ["/print-from-file", "Print your file"],
-  ["/cad-design", "CAD design"],
-  ["/how-it-works", "How it works"],
+  ["/computer-help", "Computer help"],
+  ["/parts", "3D printing & CAD"],
+  ["/workshop", "CNC & electronics"],
+  ["/portfolio", "Portfolio"],
   ["/faq", "FAQ"],
 ];
 

@@ -1,0 +1,11 @@
+<!-- {"title": "LoRa GPS tracker", "path": "/projects-convoy", "description": "Two radios exchange positions beyond mobile coverage."} -->
+<article class="wrap workpage">
+<a class="text-link" href="/portfolio">← All projects</a>
+<p class="eyeline">Electronics &nbsp; / &nbsp; Prototype</p>
+<h1>LoRa GPS tracker</h1>
+<div class="twocol"><figure><img src="/assets/work/convoy.png" alt="Convoy map showing simulated peer markers and a low battery flag"><figcaption>Roadlight software capture with simulated positions.</figcaption></figure>
+<div><h2>Where was the other vehicle last heard?</h2><p>The car already has a GPS receiver. Roadlight feeds its location to a screenless radio through the Pi’s USB hub. A second, portable unit uses a NEO-6M receiver and USB power bank. That driver can share a position without running a phone app.</p><p>The Pi sends position updates to the car node over a CH340 serial connection at 115200 baud. A received packet supplies coordinates and signal information. Roadlight shows how old a report is so a previous location is easier to distinguish from a fresh one. The radio traffic is unencrypted. Range and battery life still need field testing.</p></div></div>
+<h2>Inside the build</h2>
+<figure class="drawing"><a href="/assets/work/convoy.svg"><img src="/assets/work/convoy.svg" loading="lazy" alt="LR–01 · Vehicle and beacon. The drawing traces external connections and data flow. The beacon GPS link is functional only. Confirm power and UART pin assignments on the physical PCB before wiring."></a><figcaption><strong>LR–01 · Vehicle and beacon</strong> The drawing traces external connections and data flow. The beacon GPS link is functional only. Confirm power and UART pin assignments on the physical PCB before wiring. <a href="/assets/work/convoy.svg">View full size</a></figcaption></figure>
+<a class="text-link" href="/assets/work/wiring.pdf">Download the three wiring sheets (PDF, A4)</a>
+<p class="workfoot"><a href="/portfolio">More projects</a> <a class="btn" href="/quote?service=electronics">Ask about a similar project</a></p></article>

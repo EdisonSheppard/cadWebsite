@@ -3,7 +3,7 @@
 
   "businessName": "PrintAndFit",
   "shortName": "PrintAndFit",
-  "tagline": "Replacement plastic parts, custom mounts and CAD design in Logan and Brisbane",
+  "tagline": "Computer help, custom parts and electronics in Logan",
   "ownerFirstName": "Edison",
 
   "siteUrl": "https://printandfit.com.au",
@@ -42,6 +42,7 @@
   ],
 
   "pricing": {
+    "computer": "$60 for the first hour",
     "printFromFile": "From $15",
     "cadOnly": "From $40",
     "replacementPart": "Usually $50 to $120",
@@ -55,5 +56,5 @@
     "extensions": ["jpg", "jpeg", "png", "webp", "heic", "heif", "pdf", "stl", "step", "stp", "3mf", "obj", "f3d", "f3z"]
   },
 
-  "termsVersion": "2026-11-07"
+  "termsVersion": "2026-12-28"
 }

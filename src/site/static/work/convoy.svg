@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1584 1120" role="img" aria-labelledby="title desc"><title id="title">LoRa convoy  /  GPS nodes</title><desc id="desc">A car node receives position via the Pi USB hub. A second node runs from USB power with its own NEO-6M GPS. Positions cross a wireless radio link.</desc>
+<rect x="0" y="0" width="1584" height="1120" fill="white" stroke="none" stroke-width="2" rx="0"/>
+<rect x="32" y="32" width="1520" height="1056" fill="white" stroke="#132f3c" stroke-width="2" rx="0"/>
+<rect x="32" y="32" width="17" height="150" fill="#006e68" stroke="none" stroke-width="2" rx="0"/>
+<text x="78" y="79" font-family="DejaVu Sans Mono" font-weight="700" font-size="21" fill="#006e68" text-anchor="start">PRINTANDFIT   /   PROJECT DRAWINGS</text>
+<text x="78" y="144" font-family="DejaVu Sans" font-weight="700" font-size="45" fill="#132f3c" text-anchor="start">LoRa convoy  /  GPS nodes</text>
+<text x="1507" y="88" font-family="DejaVu Sans Mono" font-weight="700" font-size="33" fill="#132f3c" text-anchor="end">LR–01</text>
+<text x="1507" y="137" font-family="DejaVu Sans" font-weight="600" font-size="20" fill="#415f6b" text-anchor="end">External wiring and serial data</text>
+<path d="M32 182H1552M32 983H1552M1010 983V1088" stroke="#132f3c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1050" y="1026" font-family="DejaVu Sans Mono" font-weight="700" font-size="21" fill="#006e68" text-anchor="start">REV   A    /    DEC 2026</text>
+<text x="1050" y="1062" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#132f3c" text-anchor="start">Prototype documentation  •  Not to scale</text>
+<rect x="78" y="259" width="385" height="174" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="98" y="294" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">H2    SEE RL–01</text>
+<text x="98" y="337" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">Roadlight USB hub</text>
+<text x="98" y="374" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Pi supplies the position</text>
+<text x="98" y="405" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">from its USB GPS receiver.</text>
+<rect x="78" y="531" width="385" height="166" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="98" y="566" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">P1    PORTABLE</text>
+<text x="98" y="609" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">USB power bank</text>
+<text x="98" y="646" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Powers the beacon board.</text>
+<rect x="78" y="765" width="385" height="161" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="98" y="800" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">G2    POSITION</text>
+<text x="98" y="843" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">NEO-6M GPS</text>
+<text x="98" y="880" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Beacon position source</text>
+<rect x="735" y="259" width="394" height="174" fill="#e6f4f1" stroke="#006e68" stroke-width="2.5" rx="7"/>
+<text x="755" y="294" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">R1    CAR NODE</text>
+<text x="755" y="337" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">PJ26  /  STM32F103</text>
+<text x="755" y="374" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">CH340 USB serial</text>
+<text x="755" y="405" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">No local GPS module</text>
+<rect x="735" y="554" width="394" height="326" fill="#e6f4f1" stroke="#006e68" stroke-width="2.5" rx="7"/>
+<text x="755" y="589" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">R2    BEACON</text>
+<text x="755" y="632" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">PJ26  /  STM32F103</text>
+<text x="755" y="669" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Headless firmware</text>
+<text x="755" y="700" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Separate node ID</text>
+<text x="755" y="731" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Local GPS fix</text>
+<path d="M463 351H735" stroke="#006e68" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="463" cy="351" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<circle cx="735" cy="351" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<text x="599" y="336" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#006e68" text-anchor="middle">USB-C data</text>
+<path d="M463 619H735" stroke="#a85014" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="463" cy="619" r="6" stroke="#a85014" fill="white" stroke-width="3"/>
+<circle cx="735" cy="619" r="6" stroke="#a85014" fill="white" stroke-width="3"/>
+<text x="599" y="604" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#a85014" text-anchor="middle">USB power</text>
+<path d="M463 826H735m-14 -9l14 9l-14 9" stroke="#165d9c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<text x="599" y="810" font-family="DejaVu Sans Mono" font-weight="700" font-size="20" fill="#165d9c" text-anchor="middle">GPS data</text>
+<text x="600" y="861" font-family="DejaVu Sans" font-weight="500" font-size="18" fill="#415f6b" text-anchor="middle">Interface only</text>
+<path d="M1129 347H1280v-65m-30 0l30 42l30 -42" stroke="#132f3c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1129" cy="347" r="6" stroke="#132f3c" fill="white" stroke-width="3"/>
+<text x="1191" y="331" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#132f3c" text-anchor="middle">RF</text>
+<path d="M1129 674H1280v-65m-30 0l30 42l30 -42" stroke="#132f3c" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1129" cy="674" r="6" stroke="#132f3c" fill="white" stroke-width="3"/>
+<text x="1191" y="658" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#132f3c" text-anchor="middle">RF</text>
+<path d="M1342 300H1434V633H1342" stroke="#006e68" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+<path d="M1358 289l-16 11l16 11M1358 622l-16 11l16 11" stroke="#006e68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<rect x="1308" y="406" width="203" height="116" fill="white" stroke="none" stroke-width="2" rx="0"/>
+<text x="1410" y="444" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#006e68" text-anchor="middle">LoRa</text>
+<text x="1410" y="476" font-family="DejaVu Sans" font-weight="600" font-size="21" fill="#006e68" text-anchor="middle">wireless</text>
+<text x="1410" y="505" font-family="DejaVu Sans" font-weight="600" font-size="21" fill="#006e68" text-anchor="middle">packets</text>
+<text x="1148" y="769" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">USB SERIAL</text>
+<text x="1148" y="810" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#132f3c" text-anchor="start">115200 baud / 8N1</text>
+<text x="1148" y="849" font-family="DejaVu Sans Mono" font-weight="550" font-size="19" fill="#415f6b" text-anchor="start">To R1     $POS / $NOFIX</text>
+<text x="1148" y="883" font-family="DejaVu Sans Mono" font-weight="550" font-size="19" fill="#415f6b" text-anchor="start">From R1   $PEER / $STAT</text>
+<text x="72" y="1026" font-family="DejaVu Sans" font-weight="650" font-size="20" fill="#132f3c" text-anchor="start">GPS power and UART pins are unverified. Check the board first.</text>
+<text x="72" y="1063" font-family="DejaVu Sans" font-weight="500" font-size="18" fill="#415f6b" text-anchor="start">Position broadcasts are unencrypted. Radio range and battery life remain unverified.</text>
+</svg>

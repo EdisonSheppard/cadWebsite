@@ -2,6 +2,7 @@
 // migration step. migrations/0001_init.sql holds the same SQL for reference.
 
 const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS local_views (day TEXT PRIMARY KEY, views INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS enquiries (
     id TEXT PRIMARY KEY,
     submission_id TEXT UNIQUE,

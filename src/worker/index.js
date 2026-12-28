@@ -1,3 +1,4 @@
+import { ensureSchema } from "./db.js";
 import { handleAdmin } from "./admin.js";
 import { handleEnquiry } from "./enquiry.js";
 import { json, SECURITY_HEADERS } from "./util.js";
@@ -8,6 +9,14 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
+      if (url.pathname === "/api/local-view") {
+        if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
+        if (request.headers.get("origin") !== url.origin) return new Response(null, { status: 403 });
+        const day = new Date(Date.now() + 10 * 3600000).toISOString().slice(0, 10);
+        await ensureSchema(env.DB);
+        await env.DB.prepare("INSERT INTO local_views(day,views) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET views=views+1").bind(day).run();
+        return new Response(null, { status: 204 });
+      }
       if (url.pathname === "/api/enquiry") {
         if (request.method !== "POST") return json({ ok: false, errors: ["Use POST."] }, 405, { allow: "POST" });
         if (!env.DB || !env.UPLOADS) return json({ ok: false, errors: ["The quote form isn't connected yet. Please try again later."] }, 503);

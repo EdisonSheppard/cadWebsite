@@ -1,6 +1,9 @@
 import site from "../../site.config.json";
 
 export const SERVICE_LABELS = {
+  computer: "Computer appointment request",
+  cnc: "CNC and engraving",
+  electronics: "Electronics and software",
   replacement: "Replacement part",
   mount: "Mount or enclosure",
   print: "Print from your file",
@@ -72,7 +75,7 @@ export async function sendEnquiryEmails(env, origin, enquiry, files) {
     ``,
     `Thanks for your enquiry. Your reference is ${enquiry.id}.`,
     ``,
-    `I'll look at what you've sent and reply within one business day, usually sooner. If I need more measurements or photos, I'll ask.`,
+    `I'll look at what you've sent and reply within one business day, usually sooner. Any appointment time is a request until I confirm it.`,
     ``,
     `To add anything, reply to this email and keep the reference in the subject line.`,
     ``,

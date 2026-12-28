@@ -19,9 +19,34 @@
     if (ref && /^[A-Z0-9-]{6,20}$/.test(ref)) refSlot.textContent = ref;
   }
 
+  const filters = document.getElementById("filters");
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener("click", (event) => {
+      const chosen = event.target.closest("button[data-filter]");
+      if (!chosen) return;
+      for (const b of filters.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === chosen));
+      for (const card of document.querySelectorAll("[data-group]")) {
+        card.hidden = chosen.dataset.filter !== "All" && card.dataset.group !== chosen.dataset.filter;
+      }
+    });
+  }
+
+  // Approximate page loads, never a user ID. The source stays in this tab.
+  const local = /^\/local(?:\.html|\/)?$/.test(location.pathname);
+  let flyer = local;
+  try {
+    if (local) sessionStorage.setItem("pf-local", "1");
+    flyer ||= sessionStorage.getItem("pf-local") === "1";
+  } catch { /* Storage is optional. */ }
+  if (local) fetch("/api/local-view", { method: "POST", credentials: "omit", keepalive: true }).catch(() => {});
+
   const form = document.getElementById("quote-form");
   if (!form) return;
 
+  if (flyer) form.elements.source.value = "flyer";
+  const job = new URLSearchParams(location.search).get("job");
+  if (["setup", "trouble", "upgrade", "printer"].includes(job)) form.elements.job.value = job;
   const maxFiles = Number(form.dataset.maxFiles);
   const maxBytes = Number(form.dataset.maxMb) * 1024 * 1024;
   const allowedExt = form.dataset.ext.split(",").map((e) => e.replace(".", "").toLowerCase());
@@ -35,7 +60,7 @@
   form.elements.started_at.value = String(Date.now());
 
   // Show only the fields that apply to the chosen service
-  const conditional = [...form.querySelectorAll("[data-for]")];
+  const conditional = [...document.querySelectorAll("[data-for]")];
   function applyService() {
     const service = form.querySelector('input[name="service"]:checked')?.value;
     for (const el of conditional) {
@@ -108,7 +133,7 @@
     form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
     const mark = (name) => form.elements[name] && form.elements[name].setAttribute?.("aria-invalid", "true");
     if (!form.querySelector('input[name="service"]:checked')) problems.push("Choose what you need at the top of the form.");
-    if (form.elements.description.value.trim().length < 10) { problems.push("Describe the part in a sentence or two."); mark("description"); }
+    if (form.elements.description.value.trim().length < 10) { problems.push("Describe the job in a sentence or two."); mark("description"); }
     if (!form.elements.name.value.trim()) { problems.push("Enter your name."); mark("name"); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())) { problems.push("Enter a valid email address."); mark("email"); }
     if (!form.elements.consent.checked) problems.push("Tick the box to agree to the privacy policy and terms.");
