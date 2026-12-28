@@ -3,7 +3,7 @@ import { ensureSchema } from "./db.js";
 import { emailConfigured, sendEnquiryEmails } from "./email.js";
 import { esc, json, newTicketId, nowIso, randomCode, sha256Hex } from "./util.js";
 
-const SERVICES = ["replacement", "mount", "print", "cad", "unsure"];
+const SERVICES = ["computer", "cnc", "electronics", "replacement", "mount", "print", "cad", "unsure"];
 
 // Which optional fields are kept for each service. Anything else is ignored,
 // so a CAD-only job can never carry print material or postage details.
@@ -12,10 +12,14 @@ const FIELDS_BY_SERVICE = {
   mount: ["fit", "sample", "environment", "quantity", "material", "colour", "fulfilment", "suburb", "deadline"],
   print: ["units", "size", "environment", "quantity", "material", "colour", "fulfilment", "suburb", "deadline"],
   cad: ["fit", "units", "size", "deliverables", "deadline"],
-  unsure: ["fit", "environment", "deadline"],
+  computer: ["job", "device", "availability", "suburb"],
+  electronics: ["suburb", "deadline"],
+  cnc: ["fit", "environment", "suburb", "deadline"],
+  unsure: ["suburb", "deadline"],
 };
 
 const CHOICES = {
+  job: ["setup", "printer", "upgrade", "trouble"],
   sample: ["yes", "maybe", "no"],
   units: ["mm", "in"],
   fulfilment: ["pickup", "post", "unsure"],
@@ -24,7 +28,7 @@ const CHOICES = {
   deliverables: ["step", "stl", "drawing", "native"],
 };
 const MATERIALS = ["recommend", ...site.materials.filter((m) => m.available).map((m) => m.id)];
-const TEXT_LIMITS = { fit: 3000, size: 120, colour: 60, suburb: 80 };
+const TEXT_LIMITS = { device: 120, availability: 120, fit: 3000, size: 120, colour: 60, suburb: 80 };
 
 const MAX_FILES = site.upload.maxFiles;
 const MAX_BYTES = site.upload.maxTotalMb * 1024 * 1024;
@@ -148,12 +152,12 @@ export async function handleEnquiry(request, env, ctx) {
   const contactPref = CHOICES.contact_pref.includes(form.get("contact_pref")) ? form.get("contact_pref") : "email";
   if ((contactPref === "phone" || contactPref === "sms") && !phone) errors.push("Add a phone number, or choose email as the way to reach you.");
   const description = clean(form.get("description"), 5000);
-  if (description.length < 10) errors.push("Describe the part in a sentence or two.");
+  if (description.length < 10) errors.push("Describe the job in a sentence or two.");
   if (form.get("consent") !== "yes") errors.push("Tick the box to agree to the privacy policy and terms.");
 
   // Service-specific details
-  const details = {};
-  for (const field of FIELDS_BY_SERVICE[service] || []) {
+  const details = form.get("source") === "flyer" ? { source: "flyer" } : {};
+  for (const field of SERVICES.includes(service) ? FIELDS_BY_SERVICE[service] : []) {
     if (field === "environment" || field === "deliverables") {
       const vals = form.getAll(field).map(String).filter((v) => CHOICES[field].includes(v));
       if (vals.length) details[field] = [...new Set(vals)];

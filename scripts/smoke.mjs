@@ -59,13 +59,22 @@ async function post(form, ip = testIp) {
 const admin = (path, init = {}) => fetch(`${BASE}${path}`, { redirect: "manual", ...init, headers: { authorization: auth, ...(init.headers || {}) } });
 
 // Public pages
-for (const p of ["/", "/replacement-parts", "/mounts-enclosures", "/print-from-file", "/cad-design", "/how-it-works", "/faq", "/quote", "/privacy", "/terms", "/robots.txt"]) {
+for (const p of ["/", "/replacement-parts", "/mounts-enclosures", "/print-from-file", "/cad-design", "/how-it-works", "/faq", "/quote", "/computer-help", "/local", "/portfolio", "/parts", "/workshop", "/projects-convoy", "/projects-roadlight", "/projects-rover", "/projects-truck", "/privacy", "/terms", "/robots.txt"]) {
   const r = await fetch(BASE + p);
   check(`GET ${p} is 200`, r.status === 200, r.status);
   if (p === "/") check("home has CSP header", (r.headers.get("content-security-policy") || "").includes("default-src 'self'"));
 }
 check("unknown page is 404", (await fetch(`${BASE}/no-such-page`)).status === 404);
 check("GET /api/enquiry is 405", (await fetch(`${BASE}/api/enquiry`)).status === 405);
+
+// Dedicated service fields must survive submission, without leaking print choices.
+for (const service of ["computer", "electronics", "cnc"]) {
+  const result = await post(enquiry({ service, job: "setup", availability: "Tuesday morning", source: "flyer" }), "10.80.70." + rand(255));
+  check(service + " request accepted", result.body.ok);
+  const detail = await (await admin("/admin/enquiry/" + result.body.ref)).text();
+  check(service + " attributed to flyer", detail.includes(">flyer<") && !detail.includes(">Material<"));
+  check(service + " time field", detail.includes("Tuesday morning") === (service === "computer"));
+}
 
 // Valid enquiry with files
 const sid = crypto.randomUUID();

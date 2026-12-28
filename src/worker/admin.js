@@ -4,6 +4,7 @@ import { brisbane, esc, nowIso, SECURITY_HEADERS, timingSafeEqualStr } from "./u
 
 const STATUS_LABEL = Object.fromEntries(STATUSES);
 const DETAIL_LABELS = {
+  job: "Appointment type", device: "Device", availability: "Preferred time", source: "Enquiry source",
   fit: "Fits / measurements",
   sample: "Original available",
   units: "File units",
@@ -93,6 +94,8 @@ export async function handleAdmin(request, env) {
 }
 
 async function list(env, url) {
+  const views = await env.DB.prepare("SELECT COALESCE(SUM(views),0) AS n FROM local_views").first();
+  const leads = await env.DB.prepare("SELECT COUNT(*) AS n FROM enquiries WHERE json_extract(details, '$.source') = 'flyer'").first();
   const status = url.searchParams.get("status") || "open";
   const closed = ["done", "declined", "cancelled"];
   let sql = `SELECT e.*, (SELECT COUNT(*) FROM enquiry_files f WHERE f.enquiry_id = e.id) AS file_count FROM enquiries e`;
@@ -123,6 +126,7 @@ async function list(env, url) {
     "Enquiries",
     `<div class="admin-head"><h1>Enquiries</h1>
     <form method="get" class="admin-filter"><label for="status">Show</label><select id="status" name="status">${filters}</select><button class="btn btn-small" type="submit">Filter</button></form></div>
+    <p>Flyer page · ${views.n} loads · ${leads.n} saved enquiries from flyer tabs (all time)</p>
     ${
       results.length
         ? `<div class="table-scroll"><table class="admin-table"><thead><tr><th>Ref</th><th>Received</th><th>Name</th><th>Service</th><th>Status</th><th>Quote</th><th>Paid</th><th>Files</th></tr></thead><tbody>${rows}</tbody></table></div>`

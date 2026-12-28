@@ -1,8 +1,8 @@
-<!-- {"title": "Request a quote | Custom parts, 3D printing and CAD", "description": "Send photos, measurements or files for a quote on a replacement part, custom mount, 3D print or CAD design. Reply usually within one business day.", "path": "/quote"} -->
+<!-- {"title": "Request a quote or computer appointment", "description": "Request computer help, custom parts or a workshop quote. Reply usually within one business day.", "path": "/quote"} -->
 <section class="page-head">
   <div class="wrap">
     <h1>Request a quote</h1>
-    <p class="lede">Tell me what you need and send whatever you have. A quote is free, and nothing is charged until you accept one.</p>
+    <p class="lede">For a computer appointment, suggest a time. I’ll confirm availability by email. A quote is free, and nothing is charged until you accept one.</p>
   </div>
 </section>
 
@@ -14,6 +14,9 @@
       <fieldset class="field-group">
         <legend>What do you need?</legend>
         <div class="choice-grid">
+          <label class="choice"><input type="radio" name="service" value="computer"><span><strong>Computer help</strong><small>Request a local appointment</small></span></label>
+          <label class="choice"><input type="radio" name="service" value="cnc"><span><strong>CNC and engraving</strong><small>Timber, panels and templates</small></span></label>
+          <label class="choice"><input type="radio" name="service" value="electronics"><span><strong>Electronics or software</strong><small>Prototype or automate a task</small></span></label>
           <label class="choice"><input type="radio" name="service" value="replacement" required><span><strong>Replacement part</strong><small>Recreate a broken or missing part</small></span></label>
           <label class="choice"><input type="radio" name="service" value="mount"><span><strong>Mount or enclosure</strong><small>Custom bracket, holder, adapter or case</small></span></label>
           <label class="choice"><input type="radio" name="service" value="print"><span><strong>Print my file</strong><small>I already have an STL, 3MF or STEP</small></span></label>
@@ -23,14 +26,21 @@
       </fieldset>
 
       <fieldset class="field-group">
-        <legend>About the part</legend>
+        <legend>About the job</legend>
         <div class="field">
-          <label for="f-description">What is it, and what does it need to do?</label>
+          <label for="f-description">What would you like help with?</label>
           <textarea id="f-description" name="description" rows="5" required minlength="10" maxlength="5000" aria-describedby="h-description"></textarea>
-          <p class="hint" id="h-description">For example: "Temperature knob for our wall oven. The D-shaped hole has cracked so it spins on the shaft."</p>
+          <p class="hint" id="h-description">Describe the issue and what you’ve tried. Never include passwords, login codes or sensitive documents.</p>
+        </div>
+        <div data-for="computer" class="field">
+          <label for="job">Type of help</label>
+          <select id="job" name="job"><option value="trouble">Troubleshooting or other</option><option value="setup">New computer setup</option><option value="printer">Printer or Wi-Fi</option><option value="upgrade">Build or upgrade</option></select>
+          <label for="device">Device and model (if known)</label><input id="device" name="device" maxlength="120" type="text">
+          <label for="time">Preferred day and time</label><input id="time" name="availability" type="text" maxlength="120" placeholder="e.g. Tuesday after 3 pm">
+          <p class="hint">{{ site.pricing.computer }} of local help. Sending this request does not reserve a time.</p>
         </div>
 
-        <div class="field" data-for="replacement mount cad unsure">
+        <div class="field" data-for="replacement mount cad cnc">
           <label for="f-fit">What does it fit or attach to? Any measurements? <span class="opt">Optional</span></label>
           <textarea id="f-fit" name="fit" rows="3" maxlength="3000" aria-describedby="h-fit"></textarea>
           <p class="hint" id="h-fit">Shaft size, hole spacing, overall size, screw size. Rough is fine, and say if you're unsure.</p>
@@ -69,7 +79,7 @@
           <label><input type="checkbox" name="deliverables" value="native"> Fusion source file</label>
         </fieldset>
 
-        <fieldset class="field check-group" data-for="replacement mount print unsure">
+        <fieldset class="field check-group" data-for="replacement mount print cnc">
           <legend>Where will it be used? <span class="opt">Tick any that apply</span></legend>
           <label><input type="checkbox" name="environment" value="outdoor"> Outdoors or in direct sun</label>
           <label><input type="checkbox" name="environment" value="heat"> Gets hot (car interior, near an oven or heater)</label>
@@ -106,10 +116,7 @@
             <label><input type="radio" name="fulfilment" value="post"> Post it to me</label>
             <label><input type="radio" name="fulfilment" value="unsure" checked> Not sure yet</label>
           </fieldset>
-          <div class="field">
-            <label for="f-suburb">Your suburb</label>
-            <input id="f-suburb" name="suburb" type="text" maxlength="80" autocomplete="address-level2">
-          </div>
+
         </div>
       </fieldset>
 
@@ -118,10 +125,10 @@
         <div class="field">
           <label for="f-files">Add photos, sketches or model files <span class="opt">Optional</span></label>
           <input id="f-files" name="files" type="file" multiple accept="{{ derived.acceptAttr }}" aria-describedby="h-files">
-          <p class="hint" id="h-files">Up to {{ site.upload.maxFiles }} files, {{ site.upload.maxTotalMb }} MB in total. Accepted types: {{ derived.extList }}. Put a ruler in photos so I can judge the scale.</p>
+          <p class="hint" id="h-files">Up to {{ site.upload.maxFiles }} files, {{ site.upload.maxTotalMb }} MB in total. Accepted types: {{ derived.extList }}. For physical parts, include a ruler for scale. Leave private details out of screenshots.</p>
           <ul class="file-list" id="file-list" aria-live="polite"></ul>
         </div>
-        <div class="field">
+        <div class="field" data-for="replacement mount cad print cnc electronics unsure">
           <label for="f-deadline">Do you need it by a date? <span class="opt">Optional</span></label>
           <input id="f-deadline" name="deadline" type="date">
         </div>
@@ -129,6 +136,10 @@
 
       <fieldset class="field-group">
         <legend>Your details</legend>
+          <div class="field" data-for="replacement mount print computer cnc electronics unsure">
+            <label for="f-suburb">Your suburb</label>
+            <input id="f-suburb" name="suburb" type="text" maxlength="80" autocomplete="address-level2">
+          </div>
         <div class="field-row">
           <div class="field">
             <label for="f-name">Name</label>
@@ -157,6 +168,7 @@
       </div>
       <input type="hidden" name="submission_id" value="">
       <input type="hidden" name="started_at" value="">
+      <input type="hidden" name="source" value="">
       <input type="hidden" name="terms_version" value="{{ site.termsVersion }}">
 
       <div class="field consent">
@@ -183,7 +195,9 @@
 
     <aside class="form-aside">
       <h2>Tips for a quick quote</h2>
-      <ul class="plain-list">
+      <p data-for="computer">Include the device model and the exact error, if any. Keep your login details private. You’ll enter your own passwords.</p>
+      <p data-for="electronics">Describe the input, expected output, power source and parts you already have.</p>
+      <ul class="plain-list" data-for="replacement mount print cad cnc unsure">
         <li>Photograph the part from three sides, with a ruler beside it.</li>
         <li>Measure anything that has to fit: shafts, holes, slots.</li>
         <li>Say where it goes and what it does. A knob on a hot oven is a different job from a knob on a radio.</li>

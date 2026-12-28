@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1584 1120" role="img" aria-labelledby="title desc"><title id="title">Roadlight  /  System connections</title><desc id="desc">The Pi connects to the HDMI screen, a USB hub and optionally the Bluetooth dials. USB GPS, radio and dials are separate devices.</desc>
+<rect x="0" y="0" width="1584" height="1120" fill="white" stroke="none" stroke-width="2" rx="0"/>
+<rect x="32" y="32" width="1520" height="1056" fill="white" stroke="#132f3c" stroke-width="2" rx="0"/>
+<rect x="32" y="32" width="17" height="150" fill="#006e68" stroke="none" stroke-width="2" rx="0"/>
+<text x="78" y="79" font-family="DejaVu Sans Mono" font-weight="700" font-size="21" fill="#006e68" text-anchor="start">PRINTANDFIT   /   PROJECT DRAWINGS</text>
+<text x="78" y="144" font-family="DejaVu Sans" font-weight="700" font-size="45" fill="#132f3c" text-anchor="start">Roadlight  /  System connections</text>
+<text x="1507" y="88" font-family="DejaVu Sans Mono" font-weight="700" font-size="33" fill="#132f3c" text-anchor="end">RL–01</text>
+<text x="1507" y="137" font-family="DejaVu Sans" font-weight="600" font-size="20" fill="#415f6b" text-anchor="end">Interconnect diagram</text>
+<path d="M32 182H1552M32 983H1552M1010 983V1088" stroke="#132f3c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1050" y="1026" font-family="DejaVu Sans Mono" font-weight="700" font-size="21" fill="#006e68" text-anchor="start">REV   A    /    DEC 2026</text>
+<text x="1050" y="1062" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#132f3c" text-anchor="start">Prototype documentation  •  Not to scale</text>
+<rect x="80" y="242" width="350" height="154" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="100" y="277" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">D1    DISPLAY</text>
+<text x="100" y="320" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">5-inch LCD</text>
+<text x="100" y="357" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">800 × 480 pixels</text>
+<rect x="80" y="471" width="350" height="156" fill="#e6f4f1" stroke="#006e68" stroke-width="2.5" rx="7"/>
+<text x="100" y="506" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">H1    HOST</text>
+<text x="100" y="549" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">Pi Zero 2 W</text>
+<text x="100" y="586" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Roadlight on Linux</text>
+<rect x="718" y="471" width="320" height="156" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="738" y="506" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">H2    USB</text>
+<text x="738" y="549" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">USB hub</text>
+<text x="738" y="586" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Separate device ports</text>
+<rect x="1145" y="242" width="355" height="154" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="1165" y="277" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">G1    POSITION</text>
+<text x="1165" y="320" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">VK-162 receiver</text>
+<text x="1165" y="357" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">USB GPS to gpsd</text>
+<rect x="1145" y="704" width="355" height="166" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="1165" y="739" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">R1    SEE LR–01</text>
+<text x="1165" y="782" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">Car radio node</text>
+<text x="1165" y="819" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">CH340 serial interface</text>
+<text x="1165" y="850" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">USB-C data cable</text>
+<rect x="80" y="704" width="350" height="166" fill="#f6f9fa" stroke="#415f6b" stroke-width="2.5" rx="7"/>
+<text x="100" y="739" font-family="DejaVu Sans Mono" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">U1    SEE RL–02</text>
+<text x="100" y="782" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#132f3c" text-anchor="start">ESP32-S3 dials</text>
+<text x="100" y="819" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">Three rotary encoders</text>
+<text x="100" y="850" font-family="DejaVu Sans" font-weight="500" font-size="20" fill="#415f6b" text-anchor="start">USB or Bluetooth LE</text>
+<path d="M252 396V471" stroke="#006e68" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="252" cy="396" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<circle cx="252" cy="471" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<text x="274" y="441" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#006e68" text-anchor="start">HDMI</text>
+<path d="M430 550H718" stroke="#006e68" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="430" cy="550" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<circle cx="718" cy="550" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<text x="574" y="535" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#006e68" text-anchor="middle">USB OTG</text>
+<path d="M910 471V320H1145" stroke="#006e68" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="910" cy="471" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<circle cx="1145" cy="320" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<text x="1028" y="303" font-family="DejaVu Sans" font-weight="700" font-size="20" fill="#006e68" text-anchor="middle">USB</text>
+<path d="M910 627V790H1145" stroke="#006e68" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="910" cy="627" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<circle cx="1145" cy="790" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<text x="1028" y="773" font-family="DejaVu Sans" font-weight="700" font-size="20" fill="#006e68" text-anchor="middle">USB</text>
+<path d="M430 790H800V627" stroke="#006e68" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="430" cy="790" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<circle cx="800" cy="627" r="6" stroke="#006e68" fill="white" stroke-width="3"/>
+<text x="615" y="771" font-family="DejaVu Sans" font-weight="700" font-size="20" fill="#006e68" text-anchor="middle">USB serial</text>
+<path d="M255 627V704" stroke="#165d9c" stroke-width="4" fill="none" stroke-dasharray="9 7"/>
+<text x="277" y="673" font-family="DejaVu Sans" font-weight="700" font-size="19" fill="#165d9c" text-anchor="start">BLE option</text>
+<text x="80" y="941" font-family="DejaVu Sans" font-weight="500" font-size="22" fill="#415f6b" text-anchor="start">Solid lines show cables. The dashed link carries dial events over Bluetooth when USB data is absent.</text>
+<text x="72" y="1026" font-family="DejaVu Sans" font-weight="650" font-size="20" fill="#132f3c" text-anchor="start">Signal connections only. Power regulation and display supply are omitted.</text>
+<text x="72" y="1063" font-family="DejaVu Sans" font-weight="500" font-size="18" fill="#415f6b" text-anchor="start">For wireless operation, the controller still needs USB power. The hub carries the wired option.</text>
+</svg>
