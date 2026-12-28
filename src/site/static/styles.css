@@ -381,3 +381,5 @@ p,a,h1,h2,h3{overflow-wrap:anywhere}
 @media(max-width:760px){.twocol,.introband .twocol,.projectgrid,.offergrid{grid-template-columns:1fr}.introband .hero-actions .btn{flex-grow:1;text-align:center}.localdesk{padding-top:1.75rem}.localdesk h1{font-size:2.1rem}.localdesk .btn{display:block;width:100%;text-align:center}.offergrid a{padding:1.1rem 0}.offergrid h3{font-size:1.21rem}.workpage .drawing{margin:1.4rem 0;padding-top:1rem}.workpage .twocol{margin-top:1.25rem;padding-top:1.25rem}}
 .field>input+label,.field>select+label{margin-top:1rem}
 @media(max-width:420px){.choice-grid,.form-wrap,.field-row{grid-template-columns:minmax(0,1fr)}.quote-form,.field,.choice{min-width:0}.hero-actions .btn{font-stretch:100%}}
+/* Give the verification frame room on narrow screens. */
+@media(max-width:350px){.section-form .wrap{padding-inline:.55rem}.cf-turnstile{min-width:0}.field-group{padding-inline:.8rem}}
